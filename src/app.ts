@@ -10,6 +10,7 @@ import { attachSessionUser } from './modules/auth/auth.guards.js';
 import { registerAuthRoutes } from './modules/auth/auth.routes.js';
 import { registerEventsRoutes } from './modules/events/events.routes.js';
 import { registerHealthRoutes } from './modules/health/health.routes.js';
+import { registerPurchasesRoutes } from './modules/purchases/purchases.routes.js';
 
 export interface BuildAppOptions {
   db?: pg.Pool;
@@ -34,6 +35,8 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await registerHealthRoutes(app, db);
   await registerAuthRoutes(app, db);
   await registerEventsRoutes(app, db);
+  await registerPurchasesRoutes(app, db);
+  // SLOT:REGISTER_FEATURE_ROUTES
 
   const webDistDir = path.resolve(process.cwd(), 'dist/web');
   if (fs.existsSync(webDistDir)) {
