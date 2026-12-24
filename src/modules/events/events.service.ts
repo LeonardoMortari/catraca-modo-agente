@@ -1,5 +1,10 @@
 import crypto from 'node:crypto';
 import type pg from 'pg';
+import {
+  computeAvailableSeats,
+  getOccupiedSeats,
+  getOccupiedSeatsByEventIds,
+} from '../purchases/availability.service.js';
 import type { EventRecord, EventStatus, PublicEventDTO } from './events.types.js';
 
 export class EventError extends Error {
@@ -137,6 +142,11 @@ export async function updateEvent(
       throw new EventError(409, 'event_cancelled');
     }
 
+    const occupiedSeats = await getOccupiedSeats(client, eventId);
+    if (input.capacity < occupiedSeats) {
+      throw new EventError(409, 'capacity_below_occupied');
+    }
+
     const updatedRes = await client.query<EventRow>(
       `UPDATE events
        SET name = $1,
@@ -215,6 +225,11 @@ export async function listPublishedEvents(db: pg.Pool): Promise<PublicEventDTO[]
      ORDER BY starts_at ASC`,
   );
 
+  const occupiedMap = await getOccupiedSeatsByEventIds(
+    db,
+    result.rows.map((r) => r.id),
+  );
+
   return result.rows.map((row) => ({
     id: row.id,
     name: row.name,
@@ -222,6 +237,6 @@ export async function listPublishedEvents(db: pg.Pool): Promise<PublicEventDTO[]
     location: row.location,
     capacity: row.capacity,
     priceCents: row.price_cents,
-    availableSeats: row.capacity,
+    availableSeats: computeAvailableSeats(row.capacity, occupiedMap.get(row.id) ?? 0, row.status),
   }));
 }

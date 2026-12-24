@@ -35,3 +35,20 @@ export function eventStatusLabel(status: 'draft' | 'published' | 'cancelled'): s
       return 'cancelado';
   }
 }
+
+export type TicketStatus = 'pending' | 'confirmed' | 'declined' | 'cancelled' | 'refunded';
+
+export function ticketStatusLabel(status: TicketStatus): string {
+  switch (status) {
+    case 'pending':
+      return 'pendente';
+    case 'confirmed':
+      return 'confirmado';
+    case 'declined':
+      return 'recusado';
+    case 'cancelled':
+      return 'cancelado';
+    case 'refunded':
+      return 'estornado';
+  }
+}
