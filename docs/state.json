@@ -1,0 +1,56 @@
+{
+  "project": "Catraca",
+  "prd": "docs/PRD.md",
+  "updatedAt": "2026-12-24T11:25:00-03:00",
+  "features": {
+    "F01": {
+      "name": "Autenticação, Contas e Controle de Acesso",
+      "wave": 1,
+      "status": "pending",
+      "dir": "docs/features/F01-auth-access",
+      "latestReport": null
+    },
+    "F02": {
+      "name": "Gestão de Eventos e Vitrine Pública",
+      "wave": 2,
+      "status": "pending",
+      "dir": "docs/features/F02-events-storefront",
+      "latestReport": null
+    },
+    "F03": {
+      "name": "Motor de Compras, Concorrência, Gateway Simulado e Meus Ingressos",
+      "wave": 3,
+      "status": "pending",
+      "dir": "docs/features/F03-purchases-gateway",
+      "latestReport": null
+    },
+    "F04": {
+      "name": "API de Parceiros (Contrato Fixo)",
+      "wave": 4,
+      "status": "pending",
+      "dir": "docs/features/F04-partner-api",
+      "latestReport": null
+    },
+    "F05": {
+      "name": "Check-in de Ingressos",
+      "wave": 4,
+      "status": "pending",
+      "dir": "docs/features/F05-checkin",
+      "latestReport": null
+    },
+    "F06": {
+      "name": "Painel de Métricas do Evento",
+      "wave": 4,
+      "status": "pending",
+      "dir": "docs/features/F06-dashboard",
+      "latestReport": null
+    },
+    "F07": {
+      "name": "Cancelamento Irreversível de Evento",
+      "wave": 5,
+      "status": "pending",
+      "dir": "docs/features/F07-cancellation",
+      "latestReport": null
+    }
+  }
+}

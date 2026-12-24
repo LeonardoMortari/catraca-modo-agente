@@ -1,0 +1,45 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import Fastify, { type FastifyInstance } from 'fastify';
+import cookie from '@fastify/cookie';
+import fastifyStatic from '@fastify/static';
+import type pg from 'pg';
+import { env } from './config/env.js';
+import { pool } from './db/pool.js';
+import { registerHealthRoutes } from './modules/health/health.routes.js';
+
+export interface BuildAppOptions {
+  db?: pg.Pool;
+  logger?: boolean;
+}
+
+export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyInstance> {
+  const db = options.db ?? pool;
+  const app = Fastify({
+    logger: options.logger ?? env.nodeEnv !== 'test',
+  });
+
+  await app.register(cookie, {
+    secret: env.sessionSecret,
+  });
+
+  await registerHealthRoutes(app, db);
+
+  const webDistDir = path.resolve(process.cwd(), 'dist/web');
+  if (fs.existsSync(webDistDir)) {
+    await app.register(fastifyStatic, {
+      root: webDistDir,
+      prefix: '/',
+      wildcard: false,
+    });
+
+    app.setNotFoundHandler((request, reply) => {
+      if (request.url.startsWith('/api/')) {
+        return reply.status(404).send({ error: 'not_found' });
+      }
+      return reply.sendFile('index.html');
+    });
+  }
+
+  return app;
+}
