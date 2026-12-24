@@ -1,7 +1,7 @@
 {
   "project": "Catraca",
   "prd": "docs/PRD.md",
-  "updatedAt": "2026-12-24T11:44:00-03:00",
+  "updatedAt": "2026-12-24T11:54:00-03:00",
   "features": {
     "F01": {
       "name": "Autenticação, Contas e Controle de Acesso",
@@ -13,9 +13,9 @@
     "F02": {
       "name": "Gestão de Eventos e Vitrine Pública",
       "wave": 2,
-      "status": "pending",
+      "status": "done",
       "dir": "docs/features/F02-events-storefront",
-      "latestReport": null
+      "latestReport": "docs/features/F02-events-storefront/reports/eval-01.md"
     },
     "F03": {
       "name": "Motor de Compras, Concorrência, Gateway Simulado e Meus Ingressos",
