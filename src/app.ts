@@ -8,6 +8,7 @@ import { env } from './config/env.js';
 import { pool } from './db/pool.js';
 import { attachSessionUser } from './modules/auth/auth.guards.js';
 import { registerAuthRoutes } from './modules/auth/auth.routes.js';
+import { registerCancellationRoutes } from './modules/cancellation/cancellation.routes.js';
 import { registerCheckinRoutes } from './modules/checkin/checkin.routes.js';
 import { registerDashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { registerEventsRoutes } from './modules/events/events.routes.js';
@@ -42,7 +43,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await registerPartnerRoutes(app, db);
   await registerCheckinRoutes(app, db);
   await registerDashboardRoutes(app, db);
-  // SLOT:REGISTER_FEATURE_ROUTES
+  await registerCancellationRoutes(app, db);
 
   const webDistDir = path.resolve(process.cwd(), 'dist/web');
   if (fs.existsSync(webDistDir)) {
