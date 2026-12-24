@@ -26,6 +26,8 @@ export function OrganizerEventManagePage() {
   const [feedback, setFeedback] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [dashboardRefreshKey, setDashboardRefreshKey] = useState(0);
 
   const syncForm = (ev: OrganizerEvent) => {
@@ -120,6 +122,28 @@ export function OrganizerEventManagePage() {
     }
   };
 
+  const handleCancelEvent = async () => {
+    if (!event) return;
+    setFormError(null);
+    setFeedback(null);
+    setCancelling(true);
+    try {
+      const data = await apiFetch<{
+        event: OrganizerEvent;
+        refundedCount: number;
+        cancelledCount: number;
+      }>(`/api/organizer/events/${event.id}/cancel`, { method: 'POST' });
+      setEvent(data.event);
+      setConfirmingCancel(false);
+      setFeedback('Evento cancelado permanentemente.');
+      setDashboardRefreshKey((k) => k + 1);
+    } catch {
+      setFormError('Não foi possível cancelar o evento.');
+    } finally {
+      setCancelling(false);
+    }
+  };
+
   if (loading) {
     return (
       <main className="container">
@@ -170,7 +194,35 @@ export function OrganizerEventManagePage() {
                 Publicar evento
               </button>
             )}
-            {/* SLOT:CANCELLATION_BUTTON */}
+            {event.status === 'published' && !confirmingCancel && (
+              <button
+                type="button"
+                className="btn-danger"
+                onClick={() => setConfirmingCancel(true)}
+              >
+                Cancelar evento
+              </button>
+            )}
+            {event.status === 'published' && confirmingCancel && (
+              <div className="row">
+                <button
+                  type="button"
+                  className="btn-danger"
+                  disabled={cancelling}
+                  onClick={handleCancelEvent}
+                >
+                  {cancelling ? 'Cancelando...' : 'Confirmar cancelamento'}
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  disabled={cancelling}
+                  onClick={() => setConfirmingCancel(false)}
+                >
+                  Voltar
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
