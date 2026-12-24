@@ -11,6 +11,7 @@ import { registerAuthRoutes } from './modules/auth/auth.routes.js';
 import { registerCheckinRoutes } from './modules/checkin/checkin.routes.js';
 import { registerEventsRoutes } from './modules/events/events.routes.js';
 import { registerHealthRoutes } from './modules/health/health.routes.js';
+import { registerPartnerRoutes } from './modules/partner/partner.routes.js';
 import { registerPurchasesRoutes } from './modules/purchases/purchases.routes.js';
 
 export interface BuildAppOptions {
@@ -37,6 +38,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await registerAuthRoutes(app, db);
   await registerEventsRoutes(app, db);
   await registerPurchasesRoutes(app, db);
+  await registerPartnerRoutes(app, db);
   await registerCheckinRoutes(app, db);
   // SLOT:REGISTER_FEATURE_ROUTES
 
