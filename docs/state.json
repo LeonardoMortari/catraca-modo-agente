@@ -1,14 +1,14 @@
 {
   "project": "Catraca",
   "prd": "docs/PRD.md",
-  "updatedAt": "2026-12-24T11:25:00-03:00",
+  "updatedAt": "2026-12-24T11:44:00-03:00",
   "features": {
     "F01": {
       "name": "Autenticação, Contas e Controle de Acesso",
       "wave": 1,
-      "status": "pending",
+      "status": "done",
       "dir": "docs/features/F01-auth-access",
-      "latestReport": null
+      "latestReport": "docs/features/F01-auth-access/reports/eval-01.md"
     },
     "F02": {
       "name": "Gestão de Eventos e Vitrine Pública",
