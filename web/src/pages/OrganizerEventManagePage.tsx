@@ -9,6 +9,7 @@ import {
   parseReaisToCents,
   toDatetimeLocalValue,
 } from '../lib/format';
+import { CheckinSection } from '../components/CheckinSection';
 import type { OrganizerEvent } from './OrganizerEventsPage';
 
 export function OrganizerEventManagePage() {
@@ -176,7 +177,14 @@ export function OrganizerEventManagePage() {
 
       <DashboardSection eventId={event.id} refreshKey={dashboardRefreshKey} />
 
-      {/* SLOT:CHECKIN */}
+      <CheckinSection
+        eventId={event.id}
+        eventStatus={event.status}
+        onCheckinSuccess={() => {
+          void loadEvent();
+          setDashboardRefreshKey((k) => k + 1);
+        }}
+      />
 
       <section className="card">
         <h2>Editar evento</h2>
