@@ -1,7 +1,7 @@
 {
   "project": "Catraca",
   "prd": "docs/PRD.md",
-  "updatedAt": "2026-12-24T12:58:00-03:00",
+  "updatedAt": "2026-12-24T13:15:00-03:00",
   "features": {
     "F01": {
       "name": "Autenticação, Contas e Controle de Acesso",
@@ -41,9 +41,9 @@
     "F06": {
       "name": "Painel de Métricas do Evento",
       "wave": 4,
-      "status": "pending",
+      "status": "done",
       "dir": "docs/features/F06-dashboard",
-      "latestReport": null
+      "latestReport": "docs/features/F06-dashboard/reports/eval-01.md"
     },
     "F07": {
       "name": "Cancelamento Irreversível de Evento",

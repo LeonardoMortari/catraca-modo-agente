@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { DashboardSection } from '../components/DashboardSection';
 import { apiFetch, ApiClientError } from '../lib/api';
 import {
   eventStatusLabel,
@@ -25,6 +26,7 @@ export function OrganizerEventManagePage() {
   const [feedback, setFeedback] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [dashboardRefreshKey, setDashboardRefreshKey] = useState(0);
 
   const syncForm = (ev: OrganizerEvent) => {
     setName(ev.name);
@@ -85,6 +87,7 @@ export function OrganizerEventManagePage() {
       setEvent(data.event);
       syncForm(data.event);
       setFeedback('Alterações salvas com sucesso.');
+      setDashboardRefreshKey((k) => k + 1);
     } catch (err) {
       if (err instanceof ApiClientError && err.errorCode === 'starts_at_must_be_future') {
         setFormError('A data de início precisa estar no futuro.');
@@ -111,6 +114,7 @@ export function OrganizerEventManagePage() {
       );
       setEvent(data.event);
       setFeedback('Evento publicado na vitrine.');
+      setDashboardRefreshKey((k) => k + 1);
     } catch {
       setFormError('Não foi possível publicar o evento.');
     }
@@ -171,13 +175,14 @@ export function OrganizerEventManagePage() {
         </div>
       </section>
 
-      {/* SLOT:DASHBOARD */}
+      <DashboardSection eventId={event.id} refreshKey={dashboardRefreshKey} />
 
       <CheckinSection
         eventId={event.id}
         eventStatus={event.status}
         onCheckinSuccess={() => {
           void loadEvent();
+          setDashboardRefreshKey((k) => k + 1);
         }}
       />
 
