@@ -8,6 +8,7 @@ import {
   parseReaisToCents,
   toDatetimeLocalValue,
 } from '../lib/format';
+import { CheckinSection } from '../components/CheckinSection';
 import type { OrganizerEvent } from './OrganizerEventsPage';
 
 export function OrganizerEventManagePage() {
@@ -172,7 +173,13 @@ export function OrganizerEventManagePage() {
 
       {/* SLOT:DASHBOARD */}
 
-      {/* SLOT:CHECKIN */}
+      <CheckinSection
+        eventId={event.id}
+        eventStatus={event.status}
+        onCheckinSuccess={() => {
+          void loadEvent();
+        }}
+      />
 
       <section className="card">
         <h2>Editar evento</h2>
